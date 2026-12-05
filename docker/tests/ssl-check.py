@@ -3,6 +3,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from urllib.request import urlopen
 
 GOOD_SSL = "https://google.com"
@@ -41,7 +42,7 @@ for BAD_URL in BAD_SSL:
                 "pip",
                 "download",
                 "--retries",
-                "2",
+                "0",
                 "--no-cache-dir",
                 "--index-url",
                 BAD_URL,
@@ -50,15 +51,24 @@ for BAD_URL in BAD_SSL:
             cmd = " ".join(args)
 
             print(f"{cmd!r} should fail {env_str}")
-            result = subprocess.run(
-                args,
-                cwd=tmpdir,
-                env=env,
-                capture_output=True,
-                text=True,
-                check=False,
-            )
-            concat_output = f"{result.stdout}\n{result.stderr}"
+            retries = 5
+            for i in range(retries):
+                result = subprocess.run(
+                    args,
+                    cwd=tmpdir,
+                    env=env,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                concat_output = f"{result.stdout}\n{result.stderr}"
+                if (
+                    result.returncode == 0
+                    or "CERTIFICATE_VERIFY_FAILED" in concat_output
+                    or i == retries - 1
+                ):
+                    break
+                time.sleep(3 * 2**i)
             if result.returncode == 0 or "CERTIFICATE_VERIFY_FAILED" not in concat_output:
                 msg = f"{cmd!r} did not fail.\n{result.returncode}\n{concat_output}"
                 raise AssertionError(msg)
