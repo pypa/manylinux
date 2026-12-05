@@ -41,6 +41,7 @@ for BAD_URL in BAD_SSL:
                 "-m",
                 "pip",
                 "download",
+                "-v",
                 "--retries",
                 "0",
                 "--no-cache-dir",
@@ -62,15 +63,12 @@ for BAD_URL in BAD_SSL:
                     check=False,
                 )
                 concat_output = f"{result.stdout}\n{result.stderr}"
-                if (
-                    result.returncode == 0
-                    or "CERTIFICATE_VERIFY_FAILED" in concat_output
-                    or i == retries - 1
-                ):
+                test_ok = result.returncode != 0 and "CERTIFICATE_VERIFY_FAILED" in concat_output
+                if test_ok or result.returncode == 0 or i == (retries - 1):
                     break
                 time.sleep(3 * 2**i)
-            if result.returncode == 0 or "CERTIFICATE_VERIFY_FAILED" not in concat_output:
-                msg = f"{cmd!r} did not fail.\n{result.returncode}\n{concat_output}"
+            if not test_ok:
+                msg = f"{cmd!r} did not fail.\ntry {i} return code is {result.returncode}\n{concat_output}"
                 raise AssertionError(msg)
             print("...it did, yay.")
             # remove SSL_CERT_FILE for next run
