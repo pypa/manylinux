@@ -36,8 +36,8 @@ if [ "${IMPLEMENTATION}" == "cpython" ]; then
 	test "${LINK_VERSION}" = "${REAL_VERSION}"
 fi
 # cpythonX.Y / pypyX.Y shall be available directly in PATH
-# pypy3.11 exists with 2 different ABIs, only link pp311-pypy311_pp73 for now
-if [[ "${PY_ABI_TAGS}" != "pp311-pypy311_pp80" ]]; then
+# For PyPy versions with multiple ABIs, expose pp73 for 3.11 and pp81 for 3.12.
+if [[ "${PY_ABI_TAGS}" != "pp311-pypy311_pp80" && "${PY_ABI_TAGS}" != "pp312-pypy312_pp80" ]]; then
 	LINK_VERSION=$("${IMPLEMENTATION}${PYVERS}${PY_GIL}" -VV)
 	REAL_VERSION=$(${PYTHON} -VV)
 	test "${LINK_VERSION}" = "${REAL_VERSION}"
