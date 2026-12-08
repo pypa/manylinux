@@ -240,7 +240,8 @@ RUN --mount=type=bind,target=/build_cpython39,from=build_cpython39 \
     manylinux-entrypoint /opt/_internal/build_scripts/finalize.sh \
       pp311-pypy311_pp73 \
       pp311-pypy311_pp80 \
-      pp312-pypy312_pp80
+      pp312-pypy312_pp80 \
+      pp312-pypy312_pp81
 
 COPY tests /opt/_internal/tests/
 
