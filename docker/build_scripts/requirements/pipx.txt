@@ -16,9 +16,9 @@ packaging==26.4 \
     --hash=sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2 \
     --hash=sha256:c4b671c41ddb9bf26e543c37723610d28fb6bf7affc4da17cf048d419d2c062a
     # via pipx
-pipx==1.19.2 \
-    --hash=sha256:16a684b0cf3a000db3911c6254cc21168d91335f39b2001fb9211e40fe2a65d3 \
-    --hash=sha256:dad00de58d824001ad9951e42066ff2d65cf44a67073097fa39c5848258d75dc
+pipx==1.19.3 \
+    --hash=sha256:7cbc441470ae08e8b57c119539fd37f850be38969daab7d71553bddda2eb7fc1 \
+    --hash=sha256:ae35a6d946283bf54b8a4baf78e5774cf6d4751d185198bffee6d596e8a445f7
     # via -r .nox/update_python_dependencies/tmp/pipx.in
 platformdirs==4.14.9 \
     --hash=sha256:c6b188e03ffd4dfe1bf8c4bcb47cd94711af244a9852dbff60297bd753684d5d \
