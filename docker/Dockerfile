@@ -124,8 +124,8 @@ RUN --mount=type=bind,from=static_clang,target=/tmp/cross-compiler,ro \
 FROM build_base AS build_sqlite3
 COPY build_scripts/build-sqlite3.sh /opt/_internal/build_scripts/
 RUN --mount=type=bind,from=static_clang,target=/tmp/cross-compiler,ro \
-    export SQLITE_AUTOCONF_ROOT=sqlite-autoconf-3540100 && \
-    export SQLITE_AUTOCONF_HASH=926ef8d3eab93fbf6e06011901273eec076b25594a4e1cdadd50c987f4f6d64e && \
+    export SQLITE_AUTOCONF_ROOT=sqlite-autoconf-3550000 && \
+    export SQLITE_AUTOCONF_HASH=1d9c4569215c99f8e8e1c4a8aa405a89105de45bb1ce010a6bfba9dfa74049e8 && \
     export SQLITE_AUTOCONF_DOWNLOAD_URL=https://www.sqlite.org/2026 && \
     /tmp/cross-compiler/entrypoint /opt/_internal/build_scripts/build-sqlite3.sh
 
