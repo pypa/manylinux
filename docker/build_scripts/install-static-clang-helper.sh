@@ -60,7 +60,7 @@ fi
 if [ "${CLANG_VERSION}" == "stable" ]; then
 	# || test $? -eq 141 is there to ignore SIGPIPE with set -o pipefail
   # c.f. https://stackoverflow.com/questions/22464786/ignoring-bash-pipefail-for-error-code-141#comment60412687_33026977
-	CLANG_VERSION=$( (grep "v21." "${STATIC_CLANG_VERSIONS}" | head -1 || test $? -eq 141) | awk '{ print $1 }')
+	CLANG_VERSION=$( (grep "v22." "${STATIC_CLANG_VERSIONS}" | head -1 || test $? -eq 141) | awk '{ print $1 }')
 elif [ "${CLANG_VERSION}" == "latest" ]; then
 	CLANG_VERSION=$(head -1 "${STATIC_CLANG_VERSIONS}" | awk '{ print $1 }')
 fi

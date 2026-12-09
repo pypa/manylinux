@@ -206,15 +206,15 @@ manylinux-install-clang -v latest
 clang --version | grep '23.'
 rm -rf /opt/clang
 
-# default/stable should be 21.1.8
+# default/stable should be 22.1.8
 manylinux-install-clang -v stable
-clang --version | grep '21.1.8'
+clang --version | grep '22.1.8'
 rm -rf /opt/clang
 manylinux-install-clang -m "$(uname -m)"
-clang --version | grep '21.1.8'
+clang --version | grep '22.1.8'
 rm -rf /opt/clang
 manylinux-install-clang
-clang --version | grep '21.1.8'
+clang --version | grep '22.1.8'
 for TOOL in clang clang++ lld ar nm objcopy ranlib readelf; do
 	if [ "$(which ${TOOL})" != "/opt/clang/bin/${TOOL}" ]; then
 			echo "${TOOL} was not resolved from /opt/clang/bin"
