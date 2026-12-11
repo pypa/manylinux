@@ -109,8 +109,8 @@ RUN --mount=type=bind,from=static_clang,target=/tmp/cross-compiler,ro \
 FROM build_base_openssl AS build_git
 COPY build_scripts/build-curl.sh /opt/_internal/build_scripts/
 RUN --mount=type=bind,from=static_clang,target=/tmp/cross-compiler,ro \
-    export CURL_ROOT=curl-8.23.0 && \
-    export CURL_HASH=e3de77cfa6367083c776a26647fc9f633b538c06c3baa73d931a252ac8f72b49 && \
+    export CURL_ROOT=curl-8.24.0 && \
+    export CURL_HASH=879678355aba249bff88332d297dae28c606dbd435720faa52d166c2abf15ef4 && \
     export CURL_DOWNLOAD_URL=https://curl.haxx.se/download && \
     /tmp/cross-compiler/entrypoint /opt/_internal/build_scripts/build-curl.sh
 COPY build_scripts/build-git.sh /opt/_internal/build_scripts/
