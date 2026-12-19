@@ -424,6 +424,9 @@ All supported images currently contain:
 
   Check the `discussion <https://github.com/pypa/manylinux/discussions/1871>`_ to find real-world projects using this.
 
+GCC and G++ use full RELRO by default when linking shared libraries in manylinux
+images. Pass ``-Wl,-z,lazy`` to a shared library link that requires lazy binding.
+
 
 Image retention policy
 ----------------------
