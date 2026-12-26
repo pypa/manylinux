@@ -107,6 +107,7 @@ libtoolize --version
 patchelf --version
 git --version
 git lfs --version
+git clone --depth 1 https://github.com/pypa/manylinux.git /tmp/manylinux-clone
 cmake --version
 swig -version
 pipx run nox --version
