@@ -106,19 +106,32 @@ RUN --mount=type=bind,from=static_clang,target=/tmp/cross-compiler,ro \
     /tmp/cross-compiler/entrypoint /opt/_internal/build_scripts/build-openssl.sh
 
 
-FROM build_base_openssl AS build_git
+FROM build_base_openssl AS build_git_rootfs
 COPY build_scripts/build-curl.sh /opt/_internal/build_scripts/
 RUN --mount=type=bind,from=static_clang,target=/tmp/cross-compiler,ro \
     export CURL_ROOT=curl-8.24.0 && \
     export CURL_HASH=879678355aba249bff88332d297dae28c606dbd435720faa52d166c2abf15ef4 && \
     export CURL_DOWNLOAD_URL=https://curl.haxx.se/download && \
     /tmp/cross-compiler/entrypoint /opt/_internal/build_scripts/build-curl.sh
-COPY build_scripts/build-git.sh /opt/_internal/build_scripts/
-RUN --mount=type=bind,from=static_clang,target=/tmp/cross-compiler,ro \
+COPY build_scripts/prepare-git-build-env.sh /opt/_internal/build_scripts/
+RUN manylinux-entrypoint /opt/_internal/build_scripts/prepare-git-build-env.sh
+
+FROM --platform=$BUILDPLATFORM rust:1.100.1-slim AS build_git
+ARG DEBIAN_FRONTEND=noninteractive
+ARG POLICY
+ARG PLATFORM
+ARG DEVTOOLSET_ROOTPATH
+ENV AUDITWHEEL_POLICY=${POLICY} AUDITWHEEL_ARCH=${PLATFORM} AUDITWHEEL_PLAT=${POLICY}_${PLATFORM}
+RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,target=/var/lib/apt,sharing=locked \
+    apt-get update && apt-get --no-install-recommends install -y build-essential curl
+COPY build_scripts/build-git.sh build_scripts/build_utils.sh /opt/_internal/build_scripts/
+RUN --mount=type=bind,target=/tmp/sysroot,from=build_git_rootfs,ro \
+    --mount=type=bind,src=/opt/clang,target=/opt/clang,from=static_clang_bin,ro \
     export GIT_ROOT=git-2.98.0 && \
     export GIT_HASH=c11dc31fe699c007d646d1d109be63afceb6da1e0c33b71b6e0e7bab4b95bca7 && \
     export GIT_DOWNLOAD_URL=https://www.kernel.org/pub/software/scm/git && \
-    /tmp/cross-compiler/entrypoint /opt/_internal/build_scripts/build-git.sh
+    /opt/_internal/build_scripts/build-git.sh
 
 
 FROM build_base AS build_sqlite3
