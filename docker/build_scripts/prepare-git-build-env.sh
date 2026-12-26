@@ -30,3 +30,9 @@ if [ "${CURL_LDFLAGS:-}" == "" ]; then
 	echo "export CURL_CFLAGS=" >> /opt/git-build.env
 fi
 echo "export CURL_LDFLAGS='${CURL_LDFLAGS}'" >> /opt/git-build.env
+
+if [ "${AUDITWHEEL_PLAT}" == "manylinux_2_31_armv7l" ] ; then
+	manylinux_pkg_install symlinks
+	manylinux_pkg_clean
+	symlinks -cr /
+fi
