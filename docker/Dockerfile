@@ -116,17 +116,17 @@ RUN --mount=type=bind,from=static_clang,target=/tmp/cross-compiler,ro \
 COPY build_scripts/prepare-git-build-env.sh /opt/_internal/build_scripts/
 RUN manylinux-entrypoint /opt/_internal/build_scripts/prepare-git-build-env.sh
 
-FROM --platform=$BUILDPLATFORM rust:1.100.1-slim AS build_git
-ARG DEBIAN_FRONTEND=noninteractive
+FROM --platform=$BUILDPLATFORM registry.alpinelinux.org/img/alpine:3.25 AS build_git
 ARG POLICY
 ARG PLATFORM
 ARG DEVTOOLSET_ROOTPATH
 ENV AUDITWHEEL_POLICY=${POLICY} AUDITWHEEL_ARCH=${PLATFORM} AUDITWHEEL_PLAT=${POLICY}_${PLATFORM}
-RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
-    --mount=type=cache,target=/var/lib/apt,sharing=locked \
-    apt-get update && apt-get --no-install-recommends install -y build-essential curl
+RUN apk add --no-cache bash curl gcc make rustup
 COPY --from=static_clang_bin /opt/clang /opt/clang
-COPY build_scripts/build-git.sh build_scripts/build_utils.sh /opt/_internal/build_scripts/
+COPY build_scripts/build_utils.sh build_scripts/install-cross-rust.sh /opt/_internal/build_scripts/
+RUN --mount=type=bind,target=/tmp/sysroot,from=build_git_rootfs,ro \
+    /opt/_internal/build_scripts/install-cross-rust.sh
+COPY build_scripts/build-git.sh /opt/_internal/build_scripts/
 RUN --mount=type=bind,target=/tmp/sysroot,from=build_git_rootfs,ro \
     export GIT_ROOT=git-2.98.0 && \
     export GIT_HASH=c11dc31fe699c007d646d1d109be63afceb6da1e0c33b71b6e0e7bab4b95bca7 && \
