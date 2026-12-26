@@ -16,6 +16,7 @@ if [ -d /opt/_internal ]; then
 	CURL_PREFIX=$(find /opt/_internal -maxdepth 1 -name 'curl-*')
 	if [ "${CURL_PREFIX}" != "" ]; then
 		CURL_LDFLAGS="-Wl,-rpath=${CURL_PREFIX}/lib $("${CURL_PREFIX}/bin/curl-config" --libs)"
+		echo "export CURLDIR=${CURL_PREFIX}" >> /opt/git-build.env
 	fi
 	OPENSSL_PREFIX=$(find /opt/_internal -maxdepth 1 -name 'openssl-*')
 	if [ "${OPENSSL_PREFIX}" != "" ]; then
@@ -25,8 +26,7 @@ if [ -d /opt/_internal ]; then
 	fi
 fi
 if [ "${CURL_LDFLAGS:-}" == "" ]; then
-	CURL_PREFIX=$(curl-config --prefix)
 	CURL_LDFLAGS=$(curl-config --libs)
+	echo "export CURL_CFLAGS=" >> /opt/git-build.env
 fi
-echo "export CURLDIR=/tmp/sysroot/${CURL_PREFIX}" >> /opt/git-build.env
-echo "export CURL_LDFLAGS=${CURL_LDFLAGS}" >> /opt/git-build.env
+echo "export CURL_LDFLAGS='${CURL_LDFLAGS}'" >> /opt/git-build.env
