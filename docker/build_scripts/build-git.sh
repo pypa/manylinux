@@ -11,6 +11,10 @@ MY_DIR=$(dirname "${BASH_SOURCE[0]}")
 # shellcheck source-path=SCRIPTDIR
 source "${MY_DIR}/build_utils.sh"
 
+# install rust
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain 1.101.0
+. "$HOME/.cargo/env"
+
 if [ "${BASE_POLICY}" == "musllinux" ]; then
 	export NO_REGEX=NeedsStartEnd
 fi
@@ -50,7 +54,6 @@ make install \
 	prefix=/usr/local \
 	NO_GETTEXT=1 \
 	NO_TCLTK=1 \
-	NO_RUST=1 \
 	INSTALL_SYMLINKS=1 \
 	INSTALL_STRIP=-s \
 	DESTDIR=/manylinux-rootfs \
