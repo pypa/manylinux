@@ -115,8 +115,8 @@ RUN --mount=type=bind,from=static_clang,target=/tmp/cross-compiler,ro \
     /tmp/cross-compiler/entrypoint /opt/_internal/build_scripts/build-curl.sh
 COPY build_scripts/build-git.sh /opt/_internal/build_scripts/
 RUN --mount=type=bind,from=static_clang,target=/tmp/cross-compiler,ro \
-    export GIT_ROOT=git-2.56.1 && \
-    export GIT_HASH=fd0c0495427dc9ac445fdced8e36bb5eb6f233a14da5db3c6dfd8dcfa7f85761 && \
+    export GIT_ROOT=git-2.98.0 && \
+    export GIT_HASH=c11dc31fe699c007d646d1d109be63afceb6da1e0c33b71b6e0e7bab4b95bca7 && \
     export GIT_DOWNLOAD_URL=https://www.kernel.org/pub/software/scm/git && \
     /tmp/cross-compiler/entrypoint /opt/_internal/build_scripts/build-git.sh
 
@@ -133,11 +133,11 @@ RUN --mount=type=bind,from=static_clang,target=/tmp/cross-compiler,ro \
 FROM build_base AS build_tcl_tk
 COPY build_scripts/build-tcltk.sh /opt/_internal/build_scripts/
 RUN --mount=type=bind,from=static_clang,target=/tmp/cross-compiler,ro \
-    export TCL_ROOT=tcl8.6.18 && \
-    export TCL_HASH=14f9af32b1767ff718477a8f974ad03c34341097e6b43f4ce54644ee974e268e && \
+    export TCL_ROOT=tcl8.6.19 && \
+    export TCL_HASH=667c2d3302c90d9d8c7285a3de744ee8ad97e725b959b4049a0f45a1d7a65238 && \
     export TCL_DOWNLOAD_URL=https://prdownloads.sourceforge.net/tcl && \
-    export TK_ROOT=tk8.6.18 && \
-    export TK_HASH=95cd528a80f5e4bdb557af9b14a7197d6860793a3894e25e7c9fad2ed05d4c3c && \
+    export TK_ROOT=tk8.6.19 && \
+    export TK_HASH=819e4b60ff0ff37595673d69848a90377503366728a310ec9c7af0ef4eb7d013 && \
     /tmp/cross-compiler/entrypoint /opt/_internal/build_scripts/build-tcltk.sh
 
 
