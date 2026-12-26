@@ -13,6 +13,7 @@ source "${MY_DIR}/build_utils.sh"
 
 # install rust
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain 1.101.0
+# shellcheck disable=SC1091
 . "$HOME/.cargo/env"
 
 if [ "${BASE_POLICY}" == "musllinux" ]; then
