@@ -221,6 +221,10 @@ for TOOL in clang clang++ lld ar nm objcopy ranlib readelf; do
 			exit 1
 	fi
 done
+# check full RELRO
+clang -fPIC -shared -o /tmp/libten.so -Wl,--no-undefined "${MY_DIR}/forty-two/ten/ten.c"
+readelf -dW /tmp/libten.so | grep 'BIND_NOW' >/dev/null
+readelf -lW /tmp/libten.so | grep 'GNU_RELRO' >/dev/null
 rm -rf /opt/clang
 
 # final report
