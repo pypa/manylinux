@@ -117,6 +117,10 @@ case "${AUDITWHEEL_POLICY}-${AUDITWHEEL_ARCH}" in
 	manylinux*-i686) M_ARCH="-march=k8 -mtune=generic";;  # same as gcc manylinux2014 / manylinux_2_28
 	musllinux*-i686) M_ARCH="-march=pentium-m -mtune=generic";;  # same as gcc musllinux_1_2
 esac
+case "${AUDITWHEEL_ARCH}" in
+	aarch64) BRANCH_PROTECTION="-mbranch-protection=standard";;
+	x86_64) BRANCH_PROTECTION="-fcf-protection";;
+esac
 GCC_TRIPLE=$(gcc -dumpmachine)
 
 cat<<EOF >"${TOOLCHAIN_PATH}/bin/${AUDITWHEEL_PLAT}.cfg"
@@ -128,10 +132,14 @@ EOF
 
 cat<<EOF >"${TOOLCHAIN_PATH}/bin/clang.cfg"
 	@${AUDITWHEEL_PLAT}.cfg
+	${BRANCH_PROTECTION:-}
+	-Wl,-z,relro,-z,now
 EOF
 
 cat<<EOF >"${TOOLCHAIN_PATH}/bin/clang++.cfg"
 	@${AUDITWHEEL_PLAT}.cfg
+	${BRANCH_PROTECTION:-}
+	-Wl,-z,relro,-z,now
 EOF
 
 cat<<EOF >"${TOOLCHAIN_PATH}/bin/clang-cpp.cfg"
