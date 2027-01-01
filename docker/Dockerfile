@@ -243,6 +243,8 @@ RUN --mount=type=bind,target=/build_cpython39,from=build_cpython39 \
       pp312-pypy312_pp80 \
       pp312-pypy312_pp81
 
+RUN manylinux-entrypoint /opt/_internal/build_scripts/install-gcc-link-specs.sh
+
 COPY tests /opt/_internal/tests/
 
 ENV PATH=/opt/clang/bin:${PATH}
